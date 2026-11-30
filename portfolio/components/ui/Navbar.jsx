@@ -21,7 +21,6 @@ const NAV_ITEMS = [
   { label: 'Work',         idx: 4 },
   { label: 'Experience',   idx: 4 + N },
   { label: 'Beyond',       idx: 5 + N },
-  { label: 'Impact',       idx: 6 + N },
   { label: 'Contact',      idx: 8 + N },
 ]
 
