@@ -120,7 +120,7 @@ export default function Navbar() {
         </NavigationMenu>
 
         <a
-          href={`mailto:${profile.email}`}
+          href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`} target="_blank" rel="noopener noreferrer"
           className={`${styles.emailBtn} rounded-full text-xs font-semibold px-5 h-8`}
         >
           Email me
@@ -155,7 +155,7 @@ export default function Navbar() {
             </button>
           ))}
           <a
-            href={`mailto:${profile.email}`}
+            href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`} target="_blank" rel="noopener noreferrer"
             className={styles.mobileMailLink}
             onClick={() => setMenuOpen(false)}
           >
