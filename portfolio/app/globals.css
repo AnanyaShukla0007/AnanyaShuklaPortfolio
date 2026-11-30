@@ -2,10 +2,10 @@
 
 /* ─── Font variables (loaded via <link> in layout) ─────── */
 :root {
-  --font-geist-sans: "Inter", system-ui, sans-serif;
+  --font-geist-sans: "Times New Roman", Times, serif;
   --font-geist-mono: "JetBrains Mono", "Courier New", monospace;
-  --font-baloo: "Plus Jakarta Sans", system-ui, sans-serif;
-  --font-dancing: "Plus Jakarta Sans", Georgia, serif;
+  --font-baloo: "Thunky", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-dancing: "Zaslia", "Times New Roman", serif;
 }
 
 /* ─── Brand tokens — Ananya Shukla ─────────────────────── */
@@ -86,3 +86,6 @@ main { scrollbar-width: none; -ms-overflow-style: none; }
   html, body { height: 100svh !important; }
   main { height: 100svh !important; }
 }
+
+/* Accent words inside headings use the decorative Zaslia face */
+h1 em, h2 em, h3 em { font-family: var(--font-dancing); font-style: normal; }
