@@ -139,7 +139,7 @@ export default function PublicationsFooterSection() {
       camera.position.z = 10
 
       videoEl.src       = '/assets/do_it.mp4'
-      videoEl.muted     = false
+      videoEl.muted     = true
       videoEl.playsInline = true
       videoEl.loop      = true
       videoEl.preload   = 'auto'
@@ -458,7 +458,7 @@ export default function PublicationsFooterSection() {
             </h2>
             <p className={styles.mobileDesc}>{profile.description}</p>
             <div className={styles.mobileCtas}>
-              <a href={`mailto:${profile.email}`} className={styles.mobileTalkBtn}>
+              <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`} target="_blank" rel="noopener noreferrer" className={styles.mobileTalkBtn}>
                 Let&apos;s talk <FiArrowUpRight />
               </a>
             </div>
@@ -519,7 +519,7 @@ export default function PublicationsFooterSection() {
                     </span>
                   ))}
                 </div>
-                <a href={`mailto:${profile.email}`} className={styles.footerMail}>
+                <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`} target="_blank" rel="noopener noreferrer" className={styles.footerMail}>
                   <FaEnvelope size={12} />
                   {profile.email}
                 </a>
@@ -537,7 +537,7 @@ export default function PublicationsFooterSection() {
                   ))}
                   <span className={styles.ctaAccent}>{content.footer.ctaAccent}</span>
                 </p>
-                <a href={`mailto:${profile.email}`} className={styles.talkBtn}>
+                <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${profile.email}`} target="_blank" rel="noopener noreferrer" className={styles.talkBtn}>
                   Let&apos;s talk
                 </a>
               </div>

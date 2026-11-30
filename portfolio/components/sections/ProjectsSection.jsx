@@ -89,7 +89,12 @@ export default function ProjectsSection() {
       start:    'top top',
       end:      () => `+=${(n - 1) * window.innerHeight}`,
       onUpdate: (self) => {
-        tl.progress(self.progress)
+        // Page snapping can land a few pixels off a slide boundary, which left
+        // slides half-shifted (titles cut off). Lock to the nearest slide when close.
+        let steps = self.progress * (n - 1)
+        const near = Math.round(steps)
+        if (Math.abs(steps - near) < 0.2) steps = near
+        tl.progress(n > 1 ? steps / (n - 1) : 0)
 
         const activeIdx = Math.round(self.progress * (n - 1))
         setSlideIdx(prev => prev !== activeIdx ? activeIdx : prev)
