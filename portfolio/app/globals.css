@@ -2,10 +2,10 @@
 
 /* ─── Font variables (loaded via <link> in layout) ─────── */
 :root {
-  --font-geist-sans: "Space Grotesk", system-ui, sans-serif;
-  --font-geist-mono: "Space Mono", "Courier New", monospace;
-  --font-baloo: "Syne", system-ui, sans-serif;
-  --font-dancing: "Syne", Georgia, serif;
+  --font-geist-sans: "Inter", system-ui, sans-serif;
+  --font-geist-mono: "JetBrains Mono", "Courier New", monospace;
+  --font-baloo: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-dancing: "Plus Jakarta Sans", Georgia, serif;
 }
 
 /* ─── Brand tokens — Ananya Shukla ─────────────────────── */
