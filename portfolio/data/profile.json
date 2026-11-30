@@ -157,7 +157,7 @@
       "subtitle": "Get Back Wrongful Health-Insurance Deductions",
       "type": "Product · Startup",
       "link": "https://bharatclaim.onrender.com",
-      "image": "/assets/project-bharatclaim.webp",
+      "image": "/assets/project-images/project-bharatclaim.webp",
       "tech": [
         "IRDAI Rules Engine",
         "PostgreSQL (Neon)",
@@ -172,7 +172,7 @@
       "subtitle": "Full-Stack Parking Management Platform",
       "type": "Full Stack",
       "link": "https://parkease-lemon.vercel.app/",
-      "image": "/assets/project-parkease.png",
+      "image": "/assets/project-images/project-parkease.webp",
       "tech": [
         "ASP.NET Core",
         "Angular",
@@ -189,7 +189,7 @@
       "subtitle": "Live 3D Satellite Change Explorer",
       "type": "Geospatial AI",
       "link": "https://terrawatch-lacf.onrender.com",
-      "image": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/72.98,18.947,73.15,19.04/1408x768.jpg?collection=sentinel-2-l2a&item=S2C_MSIL2A_20260225T053811_R005_T43QBB_20260225T103810&assets=visual&asset_bidx=visual%7C1,2,3&nodata=0",
+      "image": "/assets/project-images/project-terrawatch.webp",
       "tech": [
         "Sentinel-2",
         "STAC API",
@@ -206,7 +206,7 @@
       "subtitle": "Ask Questions About Any Web Page or PDF",
       "type": "Generative AI",
       "link": "https://rag-scraper-ananya.onrender.com",
-      "image": "/assets/project-rag.png",
+      "image": "/assets/project-images/project-rag.webp",
       "tech": [
         "Transformers.js",
         "MiniLM Embeddings",
@@ -223,7 +223,7 @@
       "subtitle": "Unit Conversion Engine on AWS",
       "type": "Cloud Deployed",
       "link": "https://quantameasure.vercel.app/",
-      "image": "/assets/project-quantameasure.png",
+      "image": "/assets/project-images/project-quantameasure.webp",
       "tech": [
         "ASP.NET Core",
         "Angular",
