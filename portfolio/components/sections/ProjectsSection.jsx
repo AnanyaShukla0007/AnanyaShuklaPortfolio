@@ -94,7 +94,9 @@ export default function ProjectsSection() {
         let steps = self.progress * (n - 1)
         const near = Math.round(steps)
         if (Math.abs(steps - near) < 0.2) steps = near
-        tl.progress(n > 1 ? steps / (n - 1) : 0)
+        // Drive by time, not progress: the timeline runs slightly past n-1
+        // (last slide's reveal tweens), so progress drifted off the slide edge.
+        tl.time(Math.min(steps, n - 1))
 
         const activeIdx = Math.round(self.progress * (n - 1))
         setSlideIdx(prev => prev !== activeIdx ? activeIdx : prev)
