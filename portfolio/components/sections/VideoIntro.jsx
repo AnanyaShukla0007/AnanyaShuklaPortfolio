@@ -25,7 +25,8 @@ export default function VideoIntro() {
 
   // muted state drives icon only - DOM muted property is controlled exclusively via ref
   const [muted,    setMuted]    = useState(true)
-  const [playing,  setPlaying]  = useState(true)
+  const [playing,  setPlaying]  = useState(false)
+  const startedRef = useRef(false)
   const [showHint, setShowHint] = useState(false)
   const [isMobile, setIsMobile] = useState(false)
 
@@ -74,7 +75,8 @@ export default function VideoIntro() {
       const v = videoRef.current
       if (!v) return
       if (typeof v.play !== 'function') return
-      v.play().catch(() => {})
+      startedRef.current = true
+      v.play().then(() => setPlaying(true)).catch(() => {})
     }
     window.addEventListener('loader-animation-done', onAnimationDone)
     return () => window.removeEventListener('loader-animation-done', onAnimationDone)
@@ -100,10 +102,14 @@ export default function VideoIntro() {
     const check = () => {
       const y = main.scrollTop || 0
       if (y < window.innerHeight * 0.5) {
-        if (!isVisible) { isVisible = true; video.currentTime = 0; video.play().catch(() => {}) }
+        if (!isVisible) {
+          isVisible = true
+          // Resume from where it was paused (never before START, never after it ended)
+          if (startedRef.current && !video.ended) video.play().then(() => setPlaying(true)).catch(() => {})
+        }
       } else if (isVisible) {
         isVisible = false
-        video.pause()
+        if (!video.paused) { video.pause(); setPlaying(false) }
       }
     }
     main.addEventListener('scroll', check, { passive: true })
@@ -124,7 +130,7 @@ export default function VideoIntro() {
     if (!v) return
     if (typeof v.play !== 'function') return
     if (playing) { v.pause(); setPlaying(false) }
-    else         { v.play();  setPlaying(true)  }
+    else         { startedRef.current = true; v.play();  setPlaying(true)  }
   }
 
   function toggleMute() {
@@ -152,7 +158,7 @@ export default function VideoIntro() {
         ref={videoRef}
         data-testid="intro-video"
         src="/assets/about_me.mp4"
-        autoPlay muted playsInline preload="auto"
+        muted playsInline preload="auto"
         onPlay={() => setPlaying(true)}
         onPause={() => setPlaying(false)}
         onEnded={handleEnded}

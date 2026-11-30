@@ -113,7 +113,7 @@ export default function ProjectsSection() {
 
         {/* Top bar */}
         <div className={styles.topBar}>
-          <span className={styles.sectionLabel}>Featured Work</span>
+          <span className={styles.sectionLabel}>Projects</span>
           <div className={styles.counter}>
             <span ref={counterRef} className={styles.cCur}>01</span>
             <span className={styles.cSep}> / </span>
