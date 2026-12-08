@@ -1,4 +1,5 @@
 'use client'
+import { PourLiquid } from '@/components/fx/Effects'
 
 import { useEffect, useRef } from 'react'
 import Image from 'next/image'
@@ -109,6 +110,8 @@ export default function WorkExperienceSection() {
           className={styles.bgImgEl}
         />
       </div>
+
+      <PourLiquid sectionRef={sectionRef} />
 
       <div className={styles.header}>
         <span className={styles.label}>Work Experience</span>

@@ -5,8 +5,10 @@ import Image from 'next/image'
 import { gsap, ScrollTrigger } from '@/lib/gsap'
 import profile from '@/data/profile.json'
 import styles from '@/styles/sections/ProjectsSection.module.css'
+import { RippleImage } from '@/components/fx/Effects'
 
 const PROJECTS = profile.projects
+const TERRA_IDX = PROJECTS.findIndex(p => p.title === 'TerraWatch')
 
 export default function ProjectsSection() {
   const sectionRef  = useRef(null)
@@ -16,6 +18,7 @@ export default function ProjectsSection() {
   const counterRef  = useRef(null)
   const progressRef = useRef(null)
   const [slideIdx, setSlideIdx] = useState(0)
+  const rippleActive = useRef(false)
 
   useEffect(() => {
     const section = sectionRef.current
@@ -35,12 +38,17 @@ export default function ProjectsSection() {
 
     const tl = gsap.timeline({ paused: true })
 
-    // Horizontal slide - xPercent is viewport-independent
-    tl.to(track, {
-      xPercent: -((n - 1) / n * 100),
-      ease: 'none',
-      duration: n - 1,
-    }, 0)
+    // Book flip: slides are stacked like pages; each scroll turns the top page
+    // over its left edge to reveal the next project underneath.
+    const pages = [...track.children]
+    pages.forEach((pg, i) => gsap.set(pg, {
+      position: 'absolute', inset: 0, zIndex: n - i,
+      transformOrigin: 'left center', transformPerspective: 1800,
+    }))
+    for (let i = 0; i < n - 1; i++) {
+      tl.to(pages[i], { rotateY: -110, ease: 'power1.in', duration: 1 }, i)
+      tl.to(pages[i], { autoAlpha: 0, duration: 0.12, ease: 'none' }, i + 0.88)
+    }
 
     for (let i = 0; i < n - 1; i++) {
       const curr   = contentRefs.current[i]
@@ -88,6 +96,8 @@ export default function ProjectsSection() {
       scroller,
       start:    'top top',
       end:      () => `+=${(n - 1) * window.innerHeight}`,
+      onLeave: () => { rippleActive.current = false },
+      onLeaveBack: () => { rippleActive.current = false },
       onUpdate: (self) => {
         // Page snapping can land a few pixels off a slide boundary, which left
         // slides half-shifted (titles cut off). Lock to the nearest slide when close.
@@ -99,6 +109,7 @@ export default function ProjectsSection() {
         tl.time(Math.min(steps, n - 1))
 
         const activeIdx = Math.round(self.progress * (n - 1))
+        rippleActive.current = activeIdx === TERRA_IDX && Math.abs(steps - TERRA_IDX) < 0.5
         setSlideIdx(prev => prev !== activeIdx ? activeIdx : prev)
 
         if (progressRef.current) {
@@ -132,7 +143,7 @@ export default function ProjectsSection() {
         <div
           ref={trackRef}
           className={styles.track}
-          style={{ width: `${PROJECTS.length * 100}vw` }}
+          style={{ width: '100vw' }}
         >
           {PROJECTS.map((proj, i) => (
             <div key={proj.id} className={styles.slide}>
@@ -150,6 +161,7 @@ export default function ProjectsSection() {
                   className={styles.slideImg}
                   priority={i === 0}
                 />
+                {i === TERRA_IDX && <RippleImage src={proj.image} activeRef={rippleActive} />}
                 <div className={styles.slideOverlayLeft}   aria-hidden />
                 <div className={styles.slideOverlayBottom} aria-hidden />
                 <div className={styles.slideVignette}      aria-hidden />

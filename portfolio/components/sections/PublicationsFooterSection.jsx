@@ -1,5 +1,6 @@
 
 'use client'
+import { Sunset } from '@/components/fx/Effects'
 
 import { useEffect, useRef, Fragment } from 'react'
 import Image from 'next/image'
@@ -326,6 +327,7 @@ export default function PublicationsFooterSection() {
   return (
     <div ref={wrapperRef} className={styles.wrapper}>
       <div ref={stickyRef} className={styles.sticky}>
+        <Sunset wrapperRef={wrapperRef} />
 
         {/* ── Video canvas (footer background - desktop) ── */}
         <canvas ref={canvasRef} className={styles.glCanvas} />

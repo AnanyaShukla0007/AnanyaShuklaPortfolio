@@ -1,4 +1,5 @@
 'use client'
+import { Flashlight } from '@/components/fx/Effects'
 
 import { useEffect, useRef } from 'react'
 import { gsap } from '@/lib/gsap'
@@ -50,6 +51,7 @@ export default function SkillsSection() {
 
   return (
     <section ref={ref} className={styles.section} aria-label="Skills">
+      <Flashlight />
       <div className={styles.inner}>
         <header className={styles.head}>
           <div>

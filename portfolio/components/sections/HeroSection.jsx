@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, Fragment } from 'react'
 import Image from 'next/image'
+import { FollowText, SilkImage } from '@/components/fx/Effects'
 import dynamic from 'next/dynamic'
 import { FaGithub, FaLinkedinIn, FaInstagram } from 'react-icons/fa'
 import { FiArrowUpRight } from 'react-icons/fi'
@@ -104,6 +105,7 @@ export default function HeroSection() {
           sizes="(min-width: 768px) 55vw, 100vw"
           className={styles.photoImg}
         />
+        <SilkImage src="/assets/hero1.png" sectionRef={sectionRef} />
       </div>
 
       {/* Social Sidebar */}
@@ -145,8 +147,8 @@ export default function HeroSection() {
 
         {/* Stacked Name */}
         <div className={styles.nameBlock}>
-          <p ref={firstName} className={styles.name}>{profile.name.first}</p>
-          <p ref={lastName}  className={styles.name}>{profile.name.last}</p>
+          <p ref={firstName} className={styles.name}><FollowText text={profile.name.first} /></p>
+          <p ref={lastName}  className={styles.name}><FollowText text={profile.name.last} /></p>
         </div>
 
         {/* Tag Pills */}

@@ -5,6 +5,13 @@ import { createPortal } from 'react-dom'
 import { gsap } from '@/lib/gsap'
 import profile from '@/data/profile.json'
 import styles from '@/styles/sections/BeyondSection.module.css'
+import { PhotoTrail } from '@/components/fx/Effects'
+
+// Every still photo from hobbies and stage events, for the cursor photo trail
+const TRAIL_IMAGES = [
+  ...(profile.beyond?.hobbies || []).flatMap(h => (h.media || []).map(m => m.type === 'video' ? m.poster : m.src)),
+  ...(profile.beyond?.stage || []).flatMap(e => (e.media || []).map(m => m.type === 'video' ? m.poster : m.src)),
+].filter(Boolean)
 
 const { hobbies, reading, stage } = profile.beyond
 
@@ -157,6 +164,7 @@ export default function BeyondSection() {
 
   return (
     <section ref={sectionRef} className={styles.section} aria-label="Beyond code">
+      <PhotoTrail images={TRAIL_IMAGES} />
       <div className={styles.inner} data-scroll-lane>
         {/* ── Left: hobbies ── */}
         <div className={styles.left}>
