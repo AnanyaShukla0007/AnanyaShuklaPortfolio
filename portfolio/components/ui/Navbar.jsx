@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/navigation-menu'
 import { gsap } from '@/lib/gsap'
 import profile from '@/data/profile.json'
+import fx from '@/styles/fx.module.css'
 import styles from '@/styles/ui/Navbar.module.css'
 import { FaBars, FaTimes } from 'react-icons/fa'
 
@@ -96,7 +97,13 @@ export default function Navbar() {
       <header ref={headerRef} className={`${styles.header} ${onIntro ? styles.introMode : ''} ${onDark ? styles.darkMode : ''}`}>
         <span className={styles.time}>INDIA TIME — {time}</span>
 
-        <NavigationMenu className={styles.navMenu}>
+        <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden>
+          <filter id="fx-liquid" x="0" y="0" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.02" numOctaves="2" seed="7" result="n" />
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+        </svg>
+        <NavigationMenu className={`${styles.navMenu} ${fx.liquidGlass}`}>
           <NavigationMenuList className="flex gap-6">
             {NAV_ITEMS.map(({ label, idx }) => (
               <NavigationMenuItem key={label}>
